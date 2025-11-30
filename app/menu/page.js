@@ -1,253 +1,265 @@
-"use client"
+"use client";
+import Footer from "../../Components/Footer";
+import TopBanner from "../../Components/topbanner";
+import { useState, useEffect } from "react";
 
-export default function Menu(){
+export default function Menu() {
+  const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const [theme, setTheme] = useState("light");
 
-      return(
-          <div className='bg-violet-100 dark:bg-black'>
-          <div className=" fixeed item  h-[500px] items-center bg-black rounded-[80px] brown-relative flex flex-col mx-[10px]">
-              <div className="fixed top-0 left-0 w-full h-[90px] bg-black flex flex-row items-center justify-between px-10 z-50">
+  const handleClose = () => {
+    setClosing(true);
+    setTimeout(() => {
+      setOpen(false);
+      setClosing(false);
+    }, 300);
+  };
 
-                  <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR7YXQ3kJQQ9OCITtBTul-N-9imcmmXUwGp0pFnhPZohf0xzlaf" 
-                  alt="Burger" 
-                  className="h-[100px] w-[200px] rounded-[10px] absolute top-0 left-0-translate x-1/2-translate-y-0"
-                  />
-                  
-                <div className="absolute top-10 left-100 transform -translate-x-5 flex gap-3 font-bold text-white text-lg">
-              <a
-               href="/home"
-                className="hidden md:block font-bold text-white ml-[40px] text-md mt-2.5 mr-[10]">
-                  Home
-                </a>
-              <a
-               href="/about"
-                className="hidden md:block font-bold text-white ml-[40px] text-md mt-2.5 mr-[10]">
-                  Pages
-                </a>
-            <a
-               href="/menu"
-                className="hidden md:block font-bold text-white ml-[40px] text-md mt-2.5 mr-[10]">
-                  Menu
-                </a>
-              <a
-               href="/shop"
-                className="hidden md:block font-bold text-white ml-[40px] text-md mt-2.5 mr-[10]">
-                  Shops
-                </a>
-                <a
-               href="/blogs"
-                className="hidden md:block font-bold text-white ml-[40px] text-md mt-2.5 mr-[10]">
-                  Blogs
-                </a>
-              </div>
-                <img src="https://png.pngtree.com/png-clipart/20190630/original/pngtree-vector-verified-cart-items-icon-png-image_4142493.jpg"
-                alt="Cart"
-                className="h-[50px] w-[50px] rounded-[10px] absolute top-10 left-280 transform--translate x-50-translate-y-0 flex gap-15"
-                />
-                <button className="h-[60px] w-[150px] absolute top-10 left-310 transform-translate-x-0 bg-red-600 text-white font-bold py-6 px-5 rounded-full hover:bg-red-700 transition duration-300">Register Now</button>
-              </div>
-              <div className="h-[40%] hidden md:block flex-row  md-50">
-          <img
-            src="https://st.depositphotos.com/3063135/4654/i/450/depositphotos_46548367-stock-photo-japanese-seafood-sushi-on-black.jpg"
-            alt="icon"
-           className="w-[3000px] h-[70px] md:h-[100px] lg:h-[500px] left-10  object-cover"
-
-              />
-              <div className=" left-140 absolute top-40 text-center flex flex-col items-center justify-center text-white bg-black/40 rounded-[40px]">
-    <h2 className="text-4xl font-serif mb-3">Restaurant Food Menu</h2>
-    <h3 className="text-2xl font-serif mb-3">Home--Food---Menu</h3>
-    </div>
-              </div>
-        </div>
-             <div className="item w-full h-[80%] items-center  rounded-[80px] relative flex flex-col">
-
-              <section className="bg-gray-930 text-white py-50 px-80 md:px-20">
-        <div className="text-center mb-100">
-          <h3 className="text-white uppercase tracking-widest font-semibold flex justify-center items-center gap-2">
-            <span className="h-[xl] w-8 bg-white"></span>
-            *------CATEGORY-----
-            <span className="h-[xl] w-8 bg-white"></span>
-          </h3>
-          <h1 className="text-4xl md:text-5xl font-bold mt-3 leading-tight">
-            Choose Your Best Food 
-          </h1>
-        <div className=" grid md:grid-cols-4 gap-8 mt-10 ">
-      <div className="bg-gray-800 text-center ">
-          <img
-            src="https://www.recipetineats.com/tachyon/2022/08/Stack-of-cheeseburgers.jpg"
-            alt="Burger 1"
-            className="bg-amber-950 rounded-[20px] w-[350px] h-[450px] object-coverr"
-          />
-          <p className="mt-3 text-white font-semibold text-xl">Classic Double Burger</p>
-          <p className="mt-3 text-white text-lg">Cooked ground meat</p>
-         <button className="mt-3 bg-red-600 text-white font-bold py-2 px-6 rounded-full hover:bg-red-700 transition">
-    Order Now
-  </button>
-      </div>
-      <div className="bg-gray-800 text-center">
-          <img
-            src="https://img.freepik.com/free-photo/delicious-cheeseburger-with-fresh-toppings_9975-24757.jpg?semt=ais_hybrid&w=740&q=80"
-            alt="Burger 2"
-            className="rounded-[20px] w-[300px] h-[450px] object-cover"
-          />
-          <p className="mt-3 text-white font-semibold text-xl">Classic Cheese Burger</p>
-          <p className="mt-3 text-white  text-lg">Chicken with loaded cheese</p>
-           <button className="mt-3 bg-red-600 text-white font-bold py-2 px-6 rounded-full hover:bg-red-700 transition">
-    Order Now
-  </button>
-      </div>
-      <div className=" bg-gray-800 text-center">
-          <img 
-          src="https://tyummies.com/cdn/shop/files/Wagyu-Burger-single.jpg?v=1696103808&width=533"
-          alt="burger 3"
-          className="bg-amber-950 rounded-[20px] h-[450px] w-[300px] object-cover"
-          />
-          <p className="mt-3 text-white font-semibold text-xl">Smash Burger</p>
-          <p className="mt-3 text-white  text-lg">Cheese hum and pineapple</p>
-           <button className="mt-3 bg-red-600 text-white font-bold py-2 px-6 rounded-full hover:bg-red-700 transition">
-    Order Now
-  </button>
-      </div>
-          <div className="bg-gray-800 text-center">
-          <img 
-          src="https://www.kitchensanctuary.com/wp-content/uploads/2019/05/Cheesy-Veggie-Burger-Square-1200.jpg"
-          alt="burger 4"
-          className="rounded-[20px] h-[450px] w-[300px] object-cover"
-          />
-          <p className="mt-3 text-white font-semibold text-xl">Turkey Chicken Burger</p>
-          <p className="mt-3 text-white text-lg">Creamy loaded</p>
-           <button className="mt-3 bg-red-600 text-white font-bold py-2 px-6 rounded-full hover:bg-red-700 transition">
-    Order Now
-  </button>
-      </div>
-       </div> 
-        <div className="flex flex-row h-[700px] mt-30 w-screen justify-between items-center">
-  <div className="grid md:grid-row-1 gap-8 mt-5">
-      <img 
-      src="https://img.freepik.com/premium-psd/delivery-courier-service-online-shopping-motorcycle-with-parcel-box-3d-rendering_51264-4103.jpg"
-      alt="burger 4"
-      className=" left-10 h-[700px] w-[5000px] object-cover"
-      />
-      <div className="absolute justify-center items-center  bottom-400 left-27 transform -translate-y-8">
-        <h1 className="text-7xl font-serif text-black">
-          30 Minutes Delivery<br/>    </h1>
-        <p className="text-black text-xl font-bold leading-relaxed mb-8">
-           <ui>A relaxing and pleasant atmosphere, good jazz, dinner,</ui> 
-            <ul>and cocktails.the center of Florence.</ul>
-            <ul> The only bar inspired by the 1960s,it will give you </ul>
-             <ul> a experience that you’ll have a hard time forgetting</ul> 
-             </p>
-
-        <button className="mt-3 bg-red-600 hover:bg-white text-white font-bold py-2 px-6 rounded-full hover:text-black transition">
-    Order Now
-  </button>
-      </div>
-     </div>
-       </div>
-
-{/* Reservation Section added below */}
-<div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6">
   
-  <h1 className="text-3xl font-bold mb-1">Reservation Your Favorite Private Table</h1>
-  <p className="text-gray-400 text-center max-w-md mb-6">
-    Enjoy a relaxing atmosphere with great food and drinks. Reserve your table now!
-  </p>
+  useEffect(() => {
+    if (typeof window === "undefined") return;
 
-  <form className="bg-gray-900 p-6 rounded-lg w-full max-w-sm space-y-4">
-    <input
-      type="time"
-      className="w-full p-2 rounded bg-gray-800 border border-gray-700"
-      placeholder="Time"
-    />
-    <input
-      type="date"
-      className="w-full p-2 rounded bg-gray-800 border border-gray-700"
-      placeholder="Date"
-    />
-    <input
-      type="number"
-      placeholder="Number of Persons"
-      className="w-full p-2 rounded bg-gray-800 border border-gray-700"
-    />
-    <input
-      type="tel"
-      placeholder="Phone Number"
-      className="w-full p-2 rounded bg-gray-800 border border-gray-700"
-    />
-    <button
-      type="submit"
-      className="w-full bg-yellow-600 hover:bg-yellow-700 p-2 rounded font-semibold"
-    >
-      Book A Table
-    </button>
-  </form>
-  <div className="flex overflow-x-auto gap-25 px-30  scrollbar-hide mt-8 "></div>
-  <footer className="bg-gray-900 text-gray-300 py-12 px-8 md:px-20">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-gray-700 pb-10">
+    const stored = localStorage.getItem("theme");
+    const prefersDark =
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-        <div>
-          <h2 className="text-white font-semibold text-lg mb-4">About Us</h2>
-          <p className="text-sm leading-6">
-            Continued at zealously necessary is surrounded sir motionless she end literature.
-            Gay of therefore neglected.
-          </p>
-          
-        </div>
+    const initial = stored || (prefersDark ? "dark" : "light");
+    setTheme(initial);
+    document.documentElement.classList.toggle("dark", initial === "dark");
+  }, []);
 
-        {/* Explore */}
-        <div>
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.classList.toggle("dark", next === "dark");
+    localStorage.setItem("theme", next);
+  };
 
-          <h2 className="text-white font-semibold text-lg mb-4">Explore</h2>
-          <ul className="space-y-2 text-sm">
-            <li className="hover:text-white">Company Profile</li>
-            <li className="hover:text-white">About</li>
-            <li className="hover:text-white">Help Center</li>
-            <li className="hover:text-white">Career</li>
-            <li  className="hover:text-white">Features</li>
-            <li className="hover:text-white">Contact</li>
-          </ul>
-        </div>
+  return (
+    <div className="bg-violet-100 dark:bg-black min-h-screen">
+      <div className="max-w-[1400px] mx-auto bg-black dark:bg-black rounded-[20px]">
 
-        
-        <div>
-          <h2 className="text-white font-semibold text-lg mb-4">Contact Info</h2>
-          <ul className="text-sm space-y-2">
-            <li>123 5th Street, Office 375</li>
-            <li>Berlin, D2 21562</li>
-            <li> +123 456 97826</li>
-            <li> +594 456 97834</li>
-            <li> food@restan.com</li>
-          </ul>
-        </div>
+       
+        <header className="fixed top-0 left-0 w-full bg-white dark:bg-black z-50 border-b border-gray-300 dark:border-gray-800">
+          <div className="max-w-[1400px] mx-auto flex items-center justify-between px-4 md:px-8 h-[80px]">
 
-        
-        <div>
-          <h2 className="text-white font-semibold text-lg mb-4">Newsletter</h2>
-          <p className="text-sm mb-4">
-            Join our subscribers list to get the latest news and special offers.
-          </p>
-          <form className="flex flex-col space-y-3">
+           
+            <img
+              src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR7YXQ3kJQQ9OCITtBTul-N-9imcmmXUwGp0pFnhPZohf0xzlaf"
+              alt="Logo"
+              className="h-[60px] w-[140px] rounded-md object-cover"
+            />
+
             
-            <button
-              className="bg-yellow-600 hover:bg-yellow-700 text-white py-2 rounded-md font-medium"
+            <nav className="hidden md:flex gap-8 text-gray-900 dark:text-white font-semibold">
+              <a href="/home" className="hover:text-red-500">Home</a>
+              <a href="/about" className="hover:text-red-500">Pages</a>
+              <a href="/menu" className="hover:text-red-500">Menu</a>
+              <a href="/shop" className="hover:text-red-500">Shops</a>
+              <a href="/blogs" className="hover:text-red-500">Blogs</a>
+            </nav>
+
+           
+            <div className="hidden md:flex items-center gap-4">
+              <img
+                src="https://png.pngtree.com/png-clipart/20190630/original/pngtree-vector-verified-cart-items-icon-png-image_4142493.jpg"
+                className="h-[40px] w-[40px] rounded-full"
+              />
+              <button className="bg-red-600 px-4 py-2 rounded-full text-white font-bold hover:bg-red-700">
+                Register Now
+              </button>
+
+              
+              <button
+                onClick={toggleTheme}
+                className="bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-3 py-2 rounded-full text-sm font-semibold"
+              >
+                {theme === "dark" ? "" : ""}
+              </button>
+            </div>
+
+           
+            <div className="md:hidden flex items-center gap-3">
+
+              <button
+                onClick={toggleTheme}
+                className="bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-3 py-1 rounded text-sm"
+              >
+                {theme === "dark" ? "" : ""}
+              </button>
+
+              <button
+                onClick={() => setOpen(!open)}
+                className="text-gray-900 dark:text-white text-3xl"
+              >
+                ☰
+              </button>
+            </div>
+          </div>
+
+         
+          {open && (
+            <div
+              className={`
+              md:hidden 
+              bg-white dark:bg-black 
+              text-gray-900 dark:text-white 
+              px-6 py-4 space-y-4 transition-all duration-300 
+              ${closing ? "opacity-0 -translate-y-4" : "opacity-100 translate-y-0"}
+            `}
             >
-              Subscribe
-            </button>
-          </form>
-        </div>
-      </div>
+              <a href="/home" onClick={handleClose} className="block hover:text-red-500">
+                Home
+              </a>
 
-      
-      <div className="text-center text-lg text-white mt-8">
-        © Copyright 2025 Restan. All Rights Reserved.
-      </div>
-    </footer>
-    
-</div>
+              <a href="/about" onClick={handleClose} className="block hover:text-red-500">
+                Pages
+              </a>
 
-      </div>
-        </section>
+              <a href="/menu" onClick={handleClose} className="block hover:text-red-500">
+                Menu
+              </a>
+
+              <a href="/shop" onClick={handleClose} className="block hover:text-red-500">
+                Shops
+              </a>
+
+              <a href="/blogs" onClick={handleClose} className="block hover:text-red-500">
+                Blogs
+              </a>
+
+              <button
+                onClick={handleClose}
+                className="w-full bg-red-600 py-2 rounded-full text-white font-bold mt-4 hover:bg-red-700"
+              >
+                Register Now
+              </button>
+            </div>
+          )}
+        </header>
+
+       
+        <main className="pt-[5px] pb-10">
+
+          <TopBanner />
+
+          
+          <section className="py-12 px-4 md:px-20 text-gray-900 dark:text-white">
+            <div className="text-center mb-10">
+              <h3 className="uppercase tracking-widest font-semibold">
+                -------- CATEGORY --------
+              </h3>
+              <h2 className="text-3xl md:text-5xl font-bold mt-3">Choose Your Best Food</h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+              <FoodCard
+                img="https://www.recipetineats.com/tachyon/2022/08/Stack-of-cheeseburgers.jpg"
+                title="Classic Double Burger"
+                desc="Cooked ground meat"
+              />
+
+              <FoodCard
+                img="https://img.freepik.com/free-photo/delicious-cheeseburger-with-fresh-toppings_9975-24757.jpg"
+                title="Classic Cheese Burger"
+                desc="Chicken with loaded cheese"
+              />
+
+              <FoodCard
+                img="https://tyummies.com/cdn/shop/files/Wagyu-Burger-single.jpg?v=1696103808"
+                title="Smash Burger"
+                desc="Cheese, ham and pineapple"
+              />
+
+              <FoodCard
+                img="https://www.kitchensanctuary.com/wp-content/uploads/2019/05/Cheesy-Veggie-Burger-Square-1200.jpg"
+                title="Turkey Chicken Burger"
+                desc="Creamy loaded"
+              />
+            </div>
+          </section>
+
+          
+          <section className="py-16 px-4 md:px-20">
+            <div className="relative w-full rounded-2xl overflow-hidden shadow-xl">
+
+              <img
+                src="https://img.freepik.com/premium-psd/delivery-courier-service-online-shopping-motorcycle-with-parcel-box-3d-rendering_51264-4103.jpg"
+                className="w-full h-[350px] md:h-[550px] object-cover"
+                alt="Delivery"
+              />
+
+              <div className="absolute inset-0 bg-black/50"></div>
+
+              <div className="absolute inset-0 flex flex-col justify-center px-6 md:px-16">
+
+                <h2 className="text-3xl md:text-6xl font-bold text-white font-serif leading-tight drop-shadow-xl">
+                  30 Minutes <span className="text-red-500">Delivery</span>
+                </h2>
+
+                <p className="mt-4 text-gray-200 dark:text-gray-300 text-lg md:text-2xl max-w-xl leading-relaxed drop-shadow-xl">
+                  A relaxing and pleasant experience — fresh food delivered straight to
+                  your doorstep within <span className="font-bold text-yellow-400">30 minutes</span>.
+                </p>
+
+                <button className="mt-8 bg-red-600 hover:bg-white hover:text-black transition font-bold text-lg px-8 py-3 rounded-full shadow-lg w-fit">
+                  Order Now
+                </button>
+
               </div>
             </div>
+          </section>
+
           
-              );
-              }
+          <section className="py-12 px-4 md:px-20 text-center text-gray-900 dark:text-white">
+            <h2 className="text-3xl md:text-5xl font-bold">
+              Reserve Your Favorite Private Table
+            </h2>
+
+            <p className="mt-2 text-gray-300 max-w-xl mx-auto">
+              Enjoy a relaxing atmosphere with excellent food and drinks. Reserve now!
+            </p>
+
+            <form className="bg-gray-900 dark:bg-gray-800 p-6 mt-6 rounded-lg max-w-md mx-auto space-y-4 shadow-lg">
+              <input className="w-full p-2 rounded bg-gray-800 dark:bg-gray-700 border border-gray-600" type="date" />
+              <input className="w-full p-2 rounded bg-gray-800 dark:bg-gray-700 border border-gray-600" placeholder="Number of Persons" />
+              <input className="w-full p-2 rounded bg-gray-800 dark:bg-gray-700 border border-gray-600" placeholder="Phone Number" />
+              <button className="w-full bg-yellow-600 py-2 rounded font-bold hover:bg-yellow-700">
+                Book A Table
+              </button>
+            </form>
+          </section>
+
+        </main>
+
+        <Footer />
+
+      </div>
+    </div>
+  );
+}
+
+function FoodCard({ img, title, desc }) {
+  return (
+    <div className="bg-gray-800 dark:bg-[#111] p-4 rounded-xl text-center">
+      <img src={img} className="rounded-xl w-full h-[250px] md:h-[350px] object-cover" />
+      <h3 className="mt-4 text-white text-xl font-semibold">{title}</h3>
+      <p className="text-gray-300 dark:text-gray-400 mt-1">{desc}</p>
+
+      <button className="mt-4 bg-red-600 py-2 px-6 rounded-full hover:bg-red-700 text-white font-bold">
+        Order Now
+      </button>
+    </div>
+  );
+}
+
+function Feature({ icon, text }) {
+  return (
+    <div className="flex items-start gap-4">
+      <div className="bg-red-600 p-3 rounded-xl shadow-md text-xl">{icon}</div>
+      <p className="text-gray-300">{text}</p>
+    </div>
+  );
+}

@@ -18,10 +18,32 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* SYSTEM THEME SCRIPT */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+                function applyTheme() {
+                  if (systemDark.matches) {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
+                }
+
+                applyTheme();
+                systemDark.addEventListener('change', applyTheme);
+              })();
+            `,
+          }}
+        />
+      </head>
+
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
       </body>
     </html>
